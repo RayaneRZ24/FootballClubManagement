@@ -1,0 +1,90 @@
+﻿@page
+@model GestionClub.Pages.Entraineurs.IndexModel
+
+@{
+    ViewData["Title"] = "Gestion des Entraîneurs et Staff";
+}
+
+<div class="container mt-4">
+
+    <h1 class="display-5 fw-bold text-white mb-4 border-bottom pb-2">
+        <i class="bi bi-person-badge-fill me-3 text-info"></i> Gestion des Entraîneurs & Staff
+    </h1>
+
+    <div class="d-flex justify-content-end mb-4">
+        <a asp-page="Create" class="btn btn-info btn-lg shadow-sm">
+            <i class="bi bi-person-plus-fill me-2"></i> Ajouter un Nouvel Entraîneur
+        </a>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.errorMessage))
+    {
+        <div class='alert alert-danger alert-dismissible fade show' role='alert'>
+            <strong>Erreur :</strong> @Model.errorMessage
+            <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button>
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-dark table-striped table-hover align-middle shadow-lg">
+            <thead>
+                <tr class="bg-secondary">
+                    <th scope="col">ID</th>
+                    <th scope="col"><i class="bi bi-person-circle me-1"></i> Nom Complet</th>
+
+                    <th scope="col"><i class="bi bi-shield-fill me-1"></i> Équipe Entraînée</th>
+
+                    <th scope="col"><i class="bi bi-envelope me-1"></i> Email</th>
+                    <th scope="col"><i class="bi bi-phone me-1"></i> Téléphone</th>
+                    <th scope="col"><i class="bi bi-calendar-check me-1"></i> Embauche</th>
+                    <th scope="col" class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var entraineur in Model.ListeEntraineurs)
+                {
+                    <tr>
+                        <td class="text-muted">@entraineur.Id</td>
+                        <td class="fw-bold text-white">@entraineur.Prenom @entraineur.Nom</td>
+
+                        <td>
+                            @if (!string.IsNullOrEmpty(entraineur.NomEquipePrincipale) && entraineur.EquipePrincipaleId.HasValue)
+                            {
+                                <a asp-page="/Equipes/Details" asp-route-id="@entraineur.EquipePrincipaleId"
+                                   class="badge bg-primary text-decoration-none p-2">
+                                    <i class="bi bi-diagram-3 me-1"></i> @entraineur.NomEquipePrincipale
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark p-2">Non Assigné</span>
+                            }
+                        </td>
+
+                        <td><a href="mailto:@entraineur.Email" class="text-info text-decoration-none">@entraineur.Email</a></td>
+
+                        <td><a href="tel:@entraineur.Telephone" class="text-success text-decoration-none">@entraineur.Telephone</a></td>
+
+                        <td>
+                            <span class="badge bg-secondary p-2">
+                                @(entraineur.DateEmbauche ?? "-")
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+                            <a class="btn btn-info btn-sm" asp-page="Details" asp-route-id="@entraineur.Id" title="Détails Staff & Équipe">
+                                <i class="bi bi-eye-fill"></i>
+                            </a>
+                            <a class="btn btn-primary btn-sm" asp-page="Edit" asp-route-id="@entraineur.Id" title="Modifier">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a class="btn btn-danger btn-sm" asp-page="Delete" asp-route-id="@entraineur.Id" title="Supprimer">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

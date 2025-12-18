@@ -1,6 +1,5 @@
-﻿namespace GestionClub
-{
-    public class _
-    {
-    }
-}
+﻿.vs/
+bin/
+obj/
+*.user
+*.suo

@@ -1,0 +1,103 @@
+﻿@page
+@model GestionClub.Pages.Equipes.EditModel
+
+@{
+    ViewData["Title"] = "Modifier l'Équipe";
+}
+
+<div class="container mt-4">
+
+    <h1 class="display-5 fw-bold text-white mb-4 border-bottom pb-2">
+        <i class="bi bi-pencil-square me-3 text-primary"></i> Modification de l'Équipe
+    </h1>
+
+    <p class="text-muted text-end">ID Équipe: @Model.EquipeInfo.Id</p>
+
+    @if (Model.errorMessage.Length > 0)
+    {
+        <div class='alert alert-danger alert-dismissible fade show' role='alert'>
+            <strong>Erreur :</strong> @Model.errorMessage
+            <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button>
+        </div>
+    }
+
+    @if (Model.successMessage.Length > 0)
+    {
+        <div class='alert alert-success alert-dismissible fade show' role='alert'>
+            <strong>Succès :</strong> @Model.successMessage
+            <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button>
+        </div>
+    }
+
+    <div class="card bg-dark text-white shadow-lg border-primary">
+        <div class="card-header bg-primary fw-bold">
+            <i class="bi bi-info-circle-fill me-2"></i> Informations de l'Équipe
+        </div>
+        <div class="card-body">
+
+            <form method="post">
+                <input type="hidden" name="EquipeInfo.Id" value="@Model.EquipeInfo.Id" />
+
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label fw-semibold">Nom de l'Équipe *</label>
+                        <input type="text" class="form-control" name="EquipeInfo.NomEquipe" value="@Model.EquipeInfo.NomEquipe" placeholder="Nom de l'Équipe" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Catégorie d'âge</label>
+                        <input type="text" class="form-control" name="EquipeInfo.CategorieAge" value="@Model.EquipeInfo.CategorieAge" placeholder="Ex: U17 ou Seniors">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Nombre Max. Joueurs *</label>
+                        <input type="number" class="form-control" name="EquipeInfo.NbJoueursMax" value="@Model.EquipeInfo.NbJoueursMax" placeholder="Capacité maximale" required min="1">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-semibold">Entraîneur Principal</label>
+                        <select class="form-control form-select" name="EquipeInfo.EntraineurId">
+                            <option value="0" class="bg-secondary text-white">-- Sélectionner un Entraîneur --</option>
+                            @foreach (var option in Model.Entraineurs)
+                            {
+                                <option value="@option.Id"
+                                        selected="@(option.Id == Model.EquipeInfo.EntraineurId)">
+                                    @option.NomComplet
+                                </option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="text-muted mt-4 pt-2">
+                            <i class="bi bi-asterisk text-danger"></i> Les champs marqués d'un astérisque sont obligatoires.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-semibold">Date de Création</label>
+                        <input type="date" class="form-control" name="EquipeInfo.DateCreation" value="@Model.EquipeInfo.DateCreation">
+                    </div>
+                </div>
+
+                <div class="row mt-4 pt-3 border-top border-secondary">
+                    <div class="col-md-6 d-grid">
+                        <button type="submit" class="btn btn-success btn-lg shadow-sm">
+                            <i class="bi bi-save me-2"></i> Sauvegarder les modifications
+                        </button>
+                    </div>
+                    <div class="col-md-6 d-grid">
+                        <a class="btn btn-outline-secondary btn-lg" href="/Equipes/Index" role="button">
+                            <i class="bi bi-x-lg me-2"></i> Annuler et Retour à la Liste
+                        </a>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

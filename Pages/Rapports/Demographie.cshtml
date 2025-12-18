@@ -1,0 +1,69 @@
+﻿@page
+@model GestionClub.Pages.Rapports.DemographieModel
+
+<div class="container mt-4">
+
+    <h1 class="display-5 fw-bold text-white mb-4 border-bottom pb-2">
+        <i class="bi bi-bar-chart-line-fill me-3 text-danger"></i> Rapport Démographique
+    </h1>
+    <p class="lead text-white-50 mb-4">Analyse de l'âge moyen, de l'effectif et de la projection de stabilité de chaque équipe.</p>
+
+    @if (Model.ErrorMessage.Length > 0)
+    {
+        <div class="alert alert-danger" role="alert">
+            @Model.ErrorMessage
+        </div>
+    }
+    else
+    {
+        <table class="table table-dark table-hover align-middle">
+            <thead>
+                <tr>
+                    <th scope="col"><i class="bi bi-shield-fill me-1"></i> Équipe</th>
+                    <th scope="col"><i class="bi bi-tag-fill me-1"></i> Catégorie</th>
+                    <th scope="col" class="text-center"><i class="bi bi-people-fill me-1"></i> Effectif</th>
+                    <th scope="col" class="text-center"><i class="bi bi-hourglass-split me-1"></i> Âge Moy.</th>
+                    <th scope="col" class="text-center"><i class="bi bi-box-arrow-right me-1"></i> Départs Proj. (3 ans)</th>
+                    <th scope="col" class="text-center"><i class="bi bi-graph-up me-1"></i> Stabilité Future</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var rapport in Model.RapportDemographique)
+                {
+                    <tr>
+                        <td class="fw-bold">@rapport.NomEquipe</td>
+                        <td><span class="badge bg-secondary">@rapport.CategorieAge</span></td>
+
+                        <td class="text-center">
+                            <span class="badge bg-primary fs-6">@rapport.NbJoueursActifs</span>
+                        </td>
+
+                        <td class="text-center">
+                            <span class="badge bg-info fs-6">@rapport.AgeMoyen ans</span>
+                        </td>
+
+                        <td class="text-center">
+                            <span class="text-warning fw-bold">@rapport.ProjQuittentAnnee3</span>
+                        </td>
+
+                        <td class="text-center">
+                            @{
+                                // Logique pour définir la couleur du badge en fonction de l'indice
+                                string stabiliteClass = "bg-danger"; // Par défaut, faible (rouge)
+                                if (rapport.IndiceStabilite.Contains("Élevée"))
+                                {
+                                    stabiliteClass = "bg-success"; // Élevée (vert)
+                                }
+                                else if (rapport.IndiceStabilite.Contains("Moyenne"))
+                                {
+                                    stabiliteClass = "bg-warning text-dark"; // Moyenne (jaune/texte noir)
+                                }
+                            }
+                            <span class="badge @stabiliteClass fs-6 shadow-sm">@rapport.IndiceStabilite</span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

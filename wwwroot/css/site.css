@@ -1,0 +1,75 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+    /* wwwroot/css/site.css */
+    /* Fond dégradé pour la page d'accueil */
+    body
+
+{
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%) !important;
+    min-height: 100vh;
+}
+
+/* Cartes personnalisées */
+.card {
+    border-radius: 1.5rem;
+    box-shadow: 0 0.75rem 2rem rgba(30,60,114,0.15);
+    border: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .card:hover {
+        transform: translateY(-8px) scale(1.03);
+        box-shadow: 0 1.5rem 3rem rgba(30,60,114,0.25);
+    }
+
+/* Titres personnalisés */
+h1.display-5 {
+    color: #fff;
+    text-shadow: 1px 2px 8px #1e3c72;
+}
+
+h3 {
+    letter-spacing: 1px;
+}
+
+/* Boutons personnalisés */
+.btn-light {
+    background: #fff;
+    color: #1e3c72;
+    border-radius: 2rem;
+    border: none;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+}
+
+    .btn-light:hover {
+        background: #2a5298;
+        color: #fff;
+    }
+
+/* Alertes */
+.alert-danger {
+    background: linear-gradient(90deg, #ff5858 0%, #f09819 100%);
+    color: #fff;
+    border: none;
+}
+
+/* Liens de carte */
+.card a.stretched-link {
+    z-index: 2;
+}

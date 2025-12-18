@@ -1,0 +1,76 @@
+﻿@page
+@model GestionClub.Pages.Training.IndexModel
+
+@{
+    ViewData["Title"] = "Journal de Bord des Entraînements";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+        <h1 class="display-5 fw-bold text-white">
+            <i class="bi bi-calendar-check-fill me-3 text-success"></i> Journal de Bord
+        </h1>
+        <a asp-page="Create" class="btn btn-success btn-lg shadow-sm">
+            <i class="bi bi-plus-circle-fill me-2"></i> Planifier une Séance
+        </a>
+    </div>
+
+    @if (Model.ErrorMessage.Length > 0)
+    {
+        <div class="alert alert-danger" role="alert">
+            @Model.ErrorMessage
+        </div>
+    }
+    else
+    {
+        <table class="table table-dark table-hover align-middle">
+            <thead>
+                <tr>
+                    <th scope="col"><i class="bi bi-calendar me-1"></i> Date</th>
+                    <th scope="col" class="text-center"><i class="bi bi-clock me-1"></i> Période</th>
+                    <th scope="col"><i class="bi bi-journal-text me-1"></i> Thème & Titre</th>
+                    <th scope="col"><i class="bi bi-shield me-1"></i> Équipe Cible</th>
+                    <th scope="col"><i class="bi bi-person me-1"></i> Entraîneur</th>
+                    <th scope="col" class="text-center">Suivi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.ListeEntrainements)
+                {
+                    <tr>
+                        <td>
+                            <span class="badge bg-primary fs-6">
+                                @item.DateSeance.ToString("yyyy-MM-dd")
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+                            <span class="badge bg-secondary">@item.HeureDebut - @item.HeureFin</span>
+                        </td>
+
+                        <td>
+                            <strong class="text-info">@item.Titre</strong>
+                            <br />
+                            <small class="text-muted">@item.Theme</small>
+                        </td>
+
+                        <td>@item.NomEquipe</td>
+
+                        <td>@item.NomEntraineur</td>
+
+                        <td class="text-center">
+                            <a class="btn btn-info btn-sm" asp-page="Details" asp-route-id="@item.Id" title="Détails & Suivi des Présences">
+                                <i class="bi bi-clipboard-check"></i>
+                            </a>
+                            @* <a class="btn btn-primary btn-sm" asp-page="Edit" asp-route-id="@item.Id" title="Modifier">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            *@
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

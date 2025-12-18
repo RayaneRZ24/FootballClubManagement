@@ -1,0 +1,108 @@
+﻿@page
+@model GestionClub.Pages.Entraineurs.DetailsModel
+@{
+    ViewData["Title"] = "Détails de l'Entraîneur";
+}
+
+<div class="container mt-4">
+
+    <h1 class="display-5 fw-bold text-white mb-4 border-bottom pb-2">
+        <i class="bi bi-person-badge me-3 text-info"></i> Détails de l'Entraîneur : @Model.EntraineurDetails.Prenom @Model.EntraineurDetails.Nom
+    </h1>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger mt-3" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> @Model.ErrorMessage
+        </div>
+        <a class="btn btn-outline-secondary mt-3" href="/Entraineurs/Index">Retour à la liste</a>
+        return;
+    }
+
+    <div class="card bg-dark text-white shadow-lg border-info mb-5">
+
+        <div class="card-header bg-info fw-bold py-3">
+            <i class="bi bi-info-circle-fill me-2"></i> Informations Générales
+        </div>
+
+        <div class="card-body">
+            <dl class="row mb-0">
+
+                <dt class="col-sm-3 text-muted">Équipe Principale:</dt>
+                <dd class="col-sm-9 fw-bold">
+                    @if (!string.IsNullOrEmpty(Model.EntraineurDetails.NomEquipePrincipale) && Model.EntraineurDetails.EquipePrincipaleId.HasValue)
+                    {
+                        <a asp-page="/Equipes/Details" asp-route-id="@Model.EntraineurDetails.EquipePrincipaleId" class="badge bg-primary text-decoration-none p-2">
+                            @Model.EntraineurDetails.NomEquipePrincipale
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark p-2">Non Assigné</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3 text-muted">ID Entraîneur:</dt>
+                <dd class="col-sm-9 fw-bold">@Model.EntraineurDetails.Id</dd>
+
+                <dt class="col-sm-3 text-muted">Téléphone:</dt>
+                <dd class="col-sm-9">@Model.EntraineurDetails.Telephone</dd>
+
+                <dt class="col-sm-3 text-muted">Email:</dt>
+                <dd class="col-sm-9">
+                    <a href="mailto:@Model.EntraineurDetails.Email" class="text-info">@Model.EntraineurDetails.Email</a>
+                </dd>
+
+            </dl>
+        </div>
+
+        <div class="card-footer text-end border-secondary">
+            <a class="btn btn-primary me-2" href="/Entraineurs/Edit?id=@Model.EntraineurDetails.Id">
+                <i class="bi bi-pencil me-1"></i> Modifier
+            </a>
+            <a class="btn btn-outline-secondary" href="/Entraineurs/Index">
+                <i class="bi bi-arrow-left me-1"></i> Retour à la Liste
+            </a>
+        </div>
+    </div>
+
+    <h3 class="fw-bold text-white mb-3 mt-5 border-bottom pb-2">
+        <i class="bi bi-people-fill me-2 text-info"></i> Personnel d'Encadrement (Staff)
+    </h3>
+
+    @if (Model.EntraineurDetails.MembresStaff != null && Model.EntraineurDetails.MembresStaff.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-dark table-striped table-hover shadow-sm">
+                <thead class="bg-secondary text-white">
+                    <tr>
+                        <th>ID</th>
+                        <th>Prénom & Nom</th>
+                        <th>Rôle</th>
+                        <th>Téléphone</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var staff in Model.EntraineurDetails.MembresStaff)
+                    {
+                        <tr>
+                            <td>@staff.Id</td>
+                            <td><strong>@staff.Prenom @staff.Nom</strong></td>
+                            <td>@staff.Role</td>
+                            <td>@staff.Telephone</td>
+                            <td>@staff.Email</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning bg-dark text-warning border-warning" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> Aucun membre de staff n'est associé à cet entraîneur.
+        </div>
+    }
+
+</div>

@@ -1,0 +1,118 @@
+﻿@page
+@model GestionClub.Pages.Training.DetailsModel
+
+@{
+    ViewData["Title"] = "Détails de la Séance d'Entraînement";
+}
+
+<div class="container mt-4 text-white">
+
+    <h1 class="display-5 fw-bold mb-4 border-bottom pb-2">
+        <i class="bi bi-journal-check me-3 text-info"></i> Feuille de Séance : @Model.TrainingInfo.Titre
+    </h1>
+
+    @if (!string.IsNullOrEmpty(Model.errorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <strong>Erreur :</strong> @Model.errorMessage
+            <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button>
+        </div>
+    }
+    @if (!string.IsNullOrEmpty(Model.successMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <strong>Succès :</strong> @Model.successMessage
+            <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button>
+        </div>
+    }
+
+    <form method="post" asp-page-handler="Sauvegarder">
+        <input type="hidden" name="TrainingInfo.Id" value="@Model.TrainingInfo.Id" />
+
+        <div class="card bg-dark text-white shadow-lg border-info mb-4">
+            <div class="card-header bg-primary fw-bold py-3">
+                <i class="bi bi-info-circle me-2"></i> Informations de la Séance
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3 text-muted">Équipe</dt>
+                    <dd class="col-sm-9 fw-bold text-primary">@Model.TrainingInfo.NomEquipe</dd>
+
+                    <dt class="col-sm-3 text-muted">Date & Heure</dt>
+                    <dd class="col-sm-9">
+                        @Model.TrainingInfo.DateSeance.ToString("dd MMMM yyyy") de **@Model.TrainingInfo.HeureDebut** à **@Model.TrainingInfo.HeureFin**
+                        <span class="badge bg-secondary ms-2"><i class="bi bi-geo-alt-fill me-1"></i> @Model.TrainingInfo.Lieu</span>
+                    </dd>
+
+                    <dt class="col-sm-3 text-muted">Entraîneur</dt>
+                    <dd class="col-sm-9"><i class="bi bi-person me-1"></i> @Model.TrainingInfo.NomEntraineur</dd>
+
+                    <dt class="col-sm-3 text-muted">Thème</dt>
+                    <dd class="col-sm-9">@Model.TrainingInfo.Theme</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="card bg-dark text-white shadow-lg border-success mb-4">
+            <div class="card-header bg-success fw-bold py-3">
+                <i class="bi bi-check2-square me-2"></i> Feuille de Présence
+            </div>
+            <div class="card-body">
+                <table class="table table-dark table-striped table-hover table-sm align-middle">
+                    <thead>
+                        <tr class="text-info">
+                            <th style="width: 50%;">Joueur</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.ListeJoueurs.Count; i++)
+                        {
+                            var joueur = Model.ListeJoueurs[i];
+                            <tr>
+                                <td class="fw-bold">@joueur.NomComplet</td>
+                                <td>
+                                    <input type="hidden" name="ListeJoueurs[@i].Id" value="@joueur.Id" />
+                                    <input type="hidden" name="ListeJoueurs[@i].NomComplet" value="@joueur.NomComplet" />
+                                    <input type="hidden" name="ListeJoueurs[@i].EquipeId" value="@joueur.EquipeId" />
+
+                                    <select class="form-select form-select-sm bg-secondary text-white border-success" name="ListeJoueurs[@i].StatutPresence">
+                                        <option value="Présent" selected="@(joueur.StatutPresence == "Présent")">Présent</option>
+                                        <option value="Absent" selected="@(joueur.StatutPresence == "Absent")">Absent</option>
+                                        <option value="Blessé" selected="@(joueur.StatutPresence == "Blessé")">Blessé</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card bg-dark text-white shadow-lg border-warning mb-4">
+            <div class="card-header bg-warning text-dark fw-bold py-3">
+                <i class="bi bi-star-fill me-2"></i> Évaluation (À remplir après la séance)
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label text-warning">Note / Performance (1 à 5)</label>
+                    <input type="number" class="form-control bg-secondary text-white border-warning" name="TrainingInfo.EvaluationPerformance"
+                           value="@Model.TrainingInfo.EvaluationPerformance" min="0" max="5">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label text-warning">Notes et Commentaires</label>
+                    <textarea class="form-control bg-secondary text-white border-warning" name="TrainingInfo.NotesSeance" rows="4">@Model.TrainingInfo.NotesSeance</textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mb-4 pt-3 border-top border-secondary">
+            <a class="btn btn-outline-secondary" href="/Entrainements/Index">
+                <i class="bi bi-arrow-left me-1"></i> Retour à la Liste
+            </a>
+            <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                <i class="bi bi-floppy-fill me-1"></i> Sauvegarder les Détails & Présences
+            </button>
+        </div>
+    </form>
+</div>

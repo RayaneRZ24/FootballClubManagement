@@ -1,0 +1,110 @@
+﻿@page
+@model GestionClub.Pages.Joueurs.CreateModel
+
+@{
+    ViewData["Title"] = "Ajouter un Joueur";
+}
+
+<div class="container mt-4">
+
+    <!-- EN-TÊTE DE PAGE MODERNE -->
+    <h1 class="display-5 fw-bold text-white mb-4 border-bottom pb-2">
+        <i class="bi bi-person-add me-3 text-success"></i> Enregistrer un Nouveau Joueur
+    </h1>
+
+    <!-- MESSAGES DE NOTIFICATION -->
+    @if (Model.errorMessage.Length > 0)
+    {
+        <div class='alert alert-danger alert-dismissible fade show' role='alert'>
+            <strong>Erreur de Validation :</strong> @Model.errorMessage
+            <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button>
+        </div>
+    }
+
+    @if (Model.successMessage.Length > 0)
+    {
+        <div class='alert alert-success alert-dismissible fade show' role='alert'>
+            <strong>Succès :</strong> @Model.successMessage
+            <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button>
+        </div>
+    }
+
+    <!-- CARTE DU FORMULAIRE EN MODE SOMBRE -->
+    <div class="card bg-dark text-white shadow-lg border-success">
+        <div class="card-header bg-success fw-bold">
+            <i class="bi bi-info-circle-fill me-2"></i> Informations du Joueur
+        </div>
+        <div class="card-body">
+
+            <form method="post">
+
+                <!-- Champs Nom et Prénom -->
+                <div class="row">
+                    <!-- Nom -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Nom *</label>
+                        <input type="text" class="form-control" name="JoueurInfo.Nom" value="@Model.JoueurInfo.Nom" placeholder="Ex: Dupont" required>
+                    </div>
+                    <!-- Prénom -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Prénom *</label>
+                        <input type="text" class="form-control" name="JoueurInfo.Prenom" value="@Model.JoueurInfo.Prenom" placeholder="Ex: Jean" required>
+                    </div>
+                </div>
+
+                <!-- Champs Équipe et Numéro Maillot -->
+                <div class="row">
+                    <!-- Équipe -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Équipe *</label>
+                        <select class="form-control form-select" name="JoueurInfo.EquipeId" required>
+                            <option value="" class="bg-secondary text-white">-- Sélectionner une équipe --</option>
+                            @foreach (var item in Model.EquipesOptions)
+                            {
+                // Conserver la sélection en cas d'erreur de validation
+                                <option value="@item.Value" selected="@(Model.JoueurInfo.EquipeId.ToString() == item.Value)">@item.Text</option>
+                            }
+                        </select>
+                    </div>
+                    <!-- N° Maillot -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">N° Maillot</label>
+                        <input type="number" class="form-control" name="JoueurInfo.NumeroMaillot"
+                               value="@(Model.JoueurInfo.NumeroMaillot.HasValue ? Model.JoueurInfo.NumeroMaillot.Value.ToString() : "")"
+                               placeholder="Ex: 10 (Optionnel)" min="1" max="99">
+                    </div>
+                </div>
+
+                <!-- Champ Date de Naissance -->
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-semibold">Date de Naissance</label>
+                        <input type="date" class="form-control" name="JoueurInfo.DateNaissance" value="@Model.JoueurInfo.DateNaissance">
+                    </div>
+
+                    <div class="col-md-6">
+                        <p class="text-muted mt-4 pt-2">
+                            <i class="bi bi-asterisk text-danger"></i> Les champs marqués d'un astérisque sont obligatoires.
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- Boutons d'Action -->
+                <div class="row mt-4 pt-3 border-top border-secondary">
+                    <div class="col-md-6 d-grid">
+                        <button type="submit" class="btn btn-success btn-lg shadow-sm">
+                            <i class="bi bi-save me-2"></i> Ajouter le Joueur
+                        </button>
+                    </div>
+                    <div class="col-md-6 d-grid">
+                        <a class="btn btn-outline-secondary btn-lg" href="/Joueurs/Index" role="button">
+                            <i class="bi bi-x-lg me-2"></i> Annuler et Retour à la Liste
+                        </a>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

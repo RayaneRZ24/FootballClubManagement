@@ -1,0 +1,108 @@
+﻿@page
+@model GestionClub.Pages.Training.CreateModel
+
+@{
+    ViewData["Title"] = "Créer un Entraînement";
+}
+
+<div class="container mt-4">
+
+    <h1 class="display-5 fw-bold text-white mb-4 border-bottom pb-2">
+        <i class="bi bi-calendar-plus me-3 text-success"></i> Planifier une Nouvelle Séance d'Entraînement
+    </h1>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card bg-dark text-white shadow-lg border-success">
+
+                <div class="card-header bg-success fw-bold py-3">
+                    <i class="bi bi-list-columns me-2"></i> Informations de Base de la Séance
+                </div>
+
+                <div class="card-body">
+                    <form method="post">
+
+                        @if (!string.IsNullOrEmpty(Model.errorMessage))
+                        {
+                            <div class="alert alert-danger mb-4" role="alert">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i> @Model.errorMessage
+                            </div>
+                        }
+
+                        <div class="row mb-3">
+                            <div class="col-sm-8">
+                                <label class="form-label text-info">Titre de la Séance*</label>
+                                <input type="text" class="form-control bg-secondary text-white border-info" name="TrainingInfo.Titre" value="@Model.TrainingInfo.Titre" required>
+                            </div>
+                            <div class="col-sm-4">
+                                <label class="form-label text-info">Date*</label>
+                                <input type="date" class="form-control bg-secondary text-white border-info" name="TrainingInfo.DateSeance"
+                                       value="@(Model.TrainingInfo.DateSeance == DateTime.MinValue ? DateTime.Today.ToString("yyyy-MM-dd") : Model.TrainingInfo.DateSeance.ToString("yyyy-MM-dd"))" required>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-sm-3">
+                                <label class="form-label text-info">Heure Début*</label>
+                                <input type="time" class="form-control bg-secondary text-white border-info" name="TrainingInfo.HeureDebut" value="@Model.TrainingInfo.HeureDebut" required>
+                            </div>
+                            <div class="col-sm-3">
+                                <label class="form-label text-info">Heure Fin*</label>
+                                <input type="time" class="form-control bg-secondary text-white border-info" name="TrainingInfo.HeureFin" value="@Model.TrainingInfo.HeureFin" required>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label text-info">Lieu (Optionnel)</label>
+                                <input type="text" class="form-control bg-secondary text-white border-info" name="TrainingInfo.Lieu" value="@Model.TrainingInfo.Lieu">
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-sm-6">
+                                <label class="form-label text-info">Équipe Concernée*</label>
+                                <select class="form-select bg-secondary text-white border-info" name="TrainingInfo.EquipeId" required>
+                                    <option value="0">-- Sélectionner l'Équipe --</option>
+                                    @foreach (var equipe in Model.TrainingInfo.ListeEquipes)
+                                    {
+                                        <option value="@equipe.Id" selected="@(equipe.Id == Model.TrainingInfo.EquipeId)">
+                                            @equipe.NomEquipe
+                                        </option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label text-info">Entraîneur Responsable*</label>
+                                <select class="form-select bg-secondary text-white border-info" name="TrainingInfo.EntraineurId" required>
+                                    <option value="0">-- Sélectionner l'Entraîneur --</option>
+                                    @foreach (var entraineur in Model.TrainingInfo.ListeEntraineurs)
+                                    {
+                                        <option value="@entraineur.Id" selected="@(entraineur.Id == Model.TrainingInfo.EntraineurId)">
+                                            @entraineur.NomComplet
+                                        </option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-info">Thème de la Séance (Optionnel)</label>
+                            <input type="text" class="form-control bg-secondary text-white border-info" name="TrainingInfo.Theme" value="@Model.TrainingInfo.Theme">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label text-info">Notes Détaillées (Optionnel)</label>
+                            <textarea class="form-control bg-secondary text-white border-info" name="TrainingInfo.NotesSeance" rows="4">@Model.TrainingInfo.NotesSeance</textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-between pt-3 border-top border-secondary">
+                            <a class="btn btn-outline-secondary" href="/Entrainements/Index">
+                                <i class="bi bi-x-circle me-1"></i> Annuler et Retourner
+                            </a>
+                            <button type="submit" class="btn btn-success btn-lg shadow-sm">
+                                <i class="bi bi-calendar-check me-1"></i> Planifier la Séance
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,118 @@
+﻿@page
+@model GestionClub.Pages.Joueurs.IndexModel
+
+@{
+    ViewData["Title"] = "Liste des Joueurs";
+}
+
+<div class="container mt-4">
+
+    <h1 class="display-5 fw-bold text-white mb-4 border-bottom pb-2">
+        <i class="bi bi-people-fill me-3 text-info"></i> Gestion des Joueurs
+    </h1>
+
+    <div class="d-flex justify-content-between mb-4">
+
+        <div class="input-group w-50 shadow-sm">
+            <span class="input-group-text bg-secondary border-info text-info"><i class="bi bi-search"></i></span>
+            <input type="text" id="joueurSearchInput" class="form-control form-control-lg bg-dark text-white border-info"
+                   placeholder="Rechercher par Nom du Joueur..." aria-label="Recherche Joueur">
+        </div>
+
+        <a asp-page="Create" class="btn btn-primary btn-lg shadow-sm">
+            <i class="bi bi-person-plus-fill me-2"></i> Ajouter un Nouveau Joueur
+        </a>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.errorMessage))
+    {
+        <div class='alert alert-danger alert-dismissible fade show' role='alert'>
+            <strong>Erreur :</strong> @Model.errorMessage
+            <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button>
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-dark table-striped table-hover align-middle shadow-lg" id="joueurTable">
+            <thead>
+                <tr class="bg-secondary">
+                    <th scope="col">ID</th>
+                    <th scope="col"><i class="bi bi-person-circle me-1"></i> Nom Complet</th>
+                    <th scope="col"><i class="bi bi-shield-fill me-1"></i> Équipe</th>
+                    <th scope="col" class="text-center"><i class="bi bi-qr-code-scan me-1"></i> Maillot</th>
+                    <th scope="col"><i class="bi bi-calendar-date me-1"></i> Date de Naissance</th>
+                    <th scope="col" class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var joueur in Model.ListeJoueurs)
+                {
+                    <tr>
+                        <td class="text-muted">@joueur.Id</td>
+                        <td class="fw-bold text-white">@joueur.Prenom @joueur.Nom</td>
+
+                        <td>
+                            @if (!string.IsNullOrEmpty(joueur.NomEquipe))
+                            {
+                                <a asp-page="/Equipes/Details" asp-route-id="@joueur.EquipeId" class="badge bg-primary text-decoration-none p-2">
+                                    @joueur.NomEquipe
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark p-2">Non Assigné</span>
+                            }
+                        </td>
+
+                        <td class="text-center">
+                            <span class="badge bg-secondary p-2">
+                                @(joueur.NumeroMaillot.HasValue ? joueur.NumeroMaillot.ToString() : "-")
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="text-muted">
+                                @(joueur.DateNaissance.Length > 0 ? joueur.DateNaissance : "-")
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+                            <a class="btn btn-primary btn-sm" asp-page="Edit" asp-route-id="@joueur.Id" title="Modifier"><i class="bi bi-pencil"></i></a>
+                            <a class="btn btn-danger btn-sm" asp-page="Delete" asp-route-id="@joueur.Id" title="Supprimer"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('joueurSearchInput').addEventListener('keyup', function() {
+            var input, filter, table, tr, td, i, txtValue;
+            input = document.getElementById("joueurSearchInput");
+            // Convertit le texte saisi en majuscules pour une recherche insensible à la casse
+            filter = input.value.toUpperCase();
+            table = document.getElementById("joueurTable");
+            tr = table.getElementsByTagName("tr");
+
+            // Boucle sur toutes les lignes du corps du tableau, en ignorant l'en-tête (tr[0])
+            for (i = 1; i < tr.length; i++) {
+                // On cible la deuxième cellule (td[1]) qui contient le Nom Complet du Joueur
+                td = tr[i].getElementsByTagName("td")[1];
+                if (td) {
+                    txtValue = td.textContent || td.innerText;
+
+                    // Affiche la ligne si le texte correspond
+                    if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                        tr[i].style.display = "";
+                    } else {
+                        // Cache la ligne si le texte ne correspond pas
+                        tr[i].style.display = "none";
+                    }
+                }
+            }
+        });
+    </script>
+}

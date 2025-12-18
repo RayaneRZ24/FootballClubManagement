@@ -1,0 +1,92 @@
+﻿@page
+@model GestionClub.Pages.Equipes.DetailsModel
+@{
+    ViewData["Title"] = "Détails de l'Équipe";
+}
+
+<div class="container mt-4">
+
+    <h1 class="display-5 fw-bold text-white mb-4 border-bottom pb-2">
+        <i class="bi bi-shield-check me-3 text-primary"></i> Détails de l'Équipe : @Model.EquipeDetails.NomEquipe
+    </h1>
+
+    @if (Model.errorMessage.Length > 0)
+    {
+        <div class='alert alert-danger mb-4' role='alert'>
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> <strong>Erreur :</strong> @Model.errorMessage
+        </div>
+        <a class="btn btn-primary mt-3" href="/Equipes/Index">Retour à la liste</a>
+        return;
+    }
+
+    <div class="card my-4 bg-dark text-white shadow-sm border-primary">
+        <div class="card-header bg-primary fw-bold">
+            <i class="bi bi-info-circle-fill me-2"></i> Informations Générales
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Nom de l'Équipe</dt>
+                <dd class="col-sm-9 fw-bold">@Model.EquipeDetails.NomEquipe</dd>
+
+                <dt class="col-sm-3">ID Interne</dt>
+                <dd class="col-sm-9 text-muted">@Model.EquipeDetails.Id</dd>
+
+                <dt class="col-sm-3">Catégorie d'Âge</dt>
+                <dd class="col-sm-9">@Model.EquipeDetails.CategorieAge</dd>
+
+                <dt class="col-sm-3">Nombre Max. Joueurs</dt>
+                <dd class="col-sm-9 fw-bold text-warning">@Model.EquipeDetails.NbJoueursMax</dd>
+
+                <dt class="col-sm-3">Date de Création</dt>
+                <dd class="col-sm-9 text-info">@Model.EquipeDetails.DateCreation</dd>
+
+                <dt class="col-sm-3">Entraîneur Principal</dt>
+                <dd class="col-sm-9 fw-bold text-success">@Model.EquipeDetails.EntraineurPrincipal</dd>
+            </dl>
+        </div>
+    </div>
+
+    <h3 class="mt-5 mb-3 text-white border-bottom pb-2">
+        <i class="bi bi-list-stars me-2 text-info"></i> Composition de l'Équipe (@Model.ListeJoueurs.Count Joueurs)
+    </h3>
+
+    @if (Model.ListeJoueurs.Count == 0)
+    {
+        <div class="alert alert-warning text-center">
+            <i class="bi bi-exclamation-circle me-2"></i> Cette équipe ne contient aucun joueur pour le moment.
+        </div>
+    }
+    else
+    {
+        <table class="table table-dark table-hover align-middle shadow-sm">
+            <thead>
+                <tr>
+                    <th scope="col"><i class="bi bi-person me-1"></i> Prénom</th>
+                    <th scope="col"><i class="bi bi-person me-1"></i> Nom</th>
+                    <th scope="col"><i class="bi bi-calendar me-1"></i> Date de Naissance</th>
+                    <th scope="col" class="text-center"><i class="bi bi-qr-code me-1"></i> N° Maillot</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var joueur in Model.ListeJoueurs)
+                {
+                    <tr>
+                        <td>@joueur.Prenom</td>
+                        <td>@joueur.Nom</td>
+                        <td><span class="badge bg-secondary">@joueur.DateNaissance</span></td>
+                        <td class="text-center"><span class="badge bg-primary">@joueur.NumeroMaillot</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <div class="d-flex justify-content-end mt-4 pt-3 border-top">
+        <a class="btn btn-outline-secondary btn-lg me-3" href="/Equipes/Index">
+            <i class="bi bi-arrow-left me-2"></i> Retour à la Liste
+        </a>
+        <a class="btn btn-primary btn-lg shadow-sm" href="/Equipes/Edit?id=@Model.EquipeDetails.Id">
+            <i class="bi bi-pencil me-2"></i> Modifier l'Équipe
+        </a>
+    </div>
+</div>
